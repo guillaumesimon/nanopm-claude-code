@@ -1,6 +1,6 @@
 {
   "name": "nanopm",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Connects Claude Code to your NanoPM brain: the briefing is in context when a session starts, and Claude is asked what to record before it stops.",
   "author": { "name": "NanoPM", "url": "https://nanopm.app" },
   "homepage": "https://nanopm.app",

@@ -1,6 +1,6 @@
-# NanoPM for Claude Code
+# NanoPM for Claude Code and Codex
 
-Connects Claude Code to your NanoPM brain, and makes the two moments that matter happen without relying on Claude to think of them.
+Connects Claude Code, and Codex, to your NanoPM brain, and makes the two moments that matter happen without relying on Claude to think of them.
 
 - **When a session starts**, the briefing of your brain is put in Claude's context: who you are, active goals, open topics and commitments, latest decisions, and what has not been updated for a while.
 - **Before Claude stops**, after five turns in a row without a write to the brain, it is asked once whether the session produced something worth keeping: a decision, a commitment, a lesson. It records it, or stops without a word.
@@ -23,6 +23,19 @@ Claude Code then asks for two options:
 To change them later: `/plugin`, then nanopm.
 
 If you had connected Claude Code to NanoPM by hand before, remove that MCP server (`claude mcp remove nanopm`): the plugin brings its own.
+
+## Codex
+
+The same hooks work in Codex. NanoPM gives you one line on its connect screen (Settings, Agents, Connect an agent, Codex). It runs `codex/install.sh` from this repository, which:
+
+- saves your token in `~/.nanopm/config`, readable by you only;
+- downloads the three hooks to `~/.nanopm/hooks`;
+- adds the NanoPM MCP server to `~/.codex/config.toml`, with its tools set to run without asking each time (remove the line `default_tools_approval_mode` to be asked);
+- adds the hooks to `~/.codex/hooks.json`, beside the ones you already have.
+
+The files it changes are copied first, with the ending `.before-nanopm`. Then open Codex, type `/hooks` and approve the three NanoPM hooks: Codex does not run a hook you have not reviewed.
+
+To add the hooks by hand, point `SessionStart`, `PostToolUse` (matcher `mcp__nanopm__.*`) and `Stop` at `session-start.sh`, `wrote.sh` and `stop.sh` in `~/.nanopm/hooks`.
 
 ## What it sends
 

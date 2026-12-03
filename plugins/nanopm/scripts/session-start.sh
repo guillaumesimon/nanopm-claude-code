@@ -5,7 +5,7 @@ INPUT="$(cat)"
 . "$(dirname "$0")/common.sh"
 
 if [ -z "$NANOPM_TOKEN" ]; then
-  echo "The NanoPM plugin is installed but has no agent token. Tell the person once: run /plugin, open nanopm, and paste the token of an agent connected in NanoPM (Settings, Agents)."
+  echo "NanoPM is installed but has no agent token. Tell the person once: connect this agent again from NanoPM (Settings, Agents, Connect an agent) and paste the line it gives."
   exit 0
 fi
 
