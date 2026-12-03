@@ -102,7 +102,8 @@ say "NanoPM is connected to Codex. Its tools run without asking you each time;"
 say "to be asked, remove the line default_tools_approval_mode from $config."
 if [ "$hooks_done" = yes ]; then
   say "One step left: open Codex, type /hooks and approve the three NanoPM hooks."
-  say "Then start a new session: your briefing is in it from the first message."
+  say "Then start a new session in the folder of your product. The first time in a folder, Codex asks which"
+  say "product it is about; after that, your briefing is in the session from the first message."
 else
   say "Your tools are ready, but the hooks could not be added to $hooks, which already holds others."
   say "Codex will still read and write your brain when asked. To add the hooks by hand, see:"

@@ -5,6 +5,12 @@ INPUT="$(cat)"
 . "$(dirname "$0")/common.sh"
 
 [ -n "$NANOPM_TOKEN" ] || exit 0
+# Only where there is a brain behind the session: the briefing loaded when it started, or the folder was
+# linked to a product since. Never in a folder that is about no product.
+product="$(folder_product)"
+[ "$product" = none ] && exit 0
+on="$(session_file)"
+[ -n "$product" ] || { [ -n "$on" ] && [ -e "$on" ]; } || exit 0
 # Claude is already continuing because of this hook: let it stop.
 case "$INPUT" in *'"stop_hook_active":true'* | *'"stop_hook_active": true'*) exit 0 ;; esac
 

@@ -26,3 +26,35 @@ turns_file() {
   mkdir -p "$NANOPM_STATE" 2>/dev/null || return 0
   printf '%s/%s.turns' "$NANOPM_STATE" "$session"
 }
+
+# The product of the folder the session runs in: the value of product= in the nearest .nanopm file, from the
+# folder of the session up to the root. Empty when there is none or it is not an id. "none" when the person
+# said the folder is about no product. An agent bound to one product by its token needs no file.
+folder_product() {
+  local dir value
+  dir="$(field cwd)"
+  [ -d "$dir" ] || dir="$PWD"
+  while [ -n "$dir" ]; do
+    # A regular file only: ~/.nanopm is a folder, where the Codex installer keeps the token.
+    if [ -f "$dir/.nanopm" ]; then
+      value="$(sed -n 's/^[[:space:]]*product[[:space:]]*=[[:space:]]*\([A-Za-z0-9-]*\)[[:space:]]*$/\1/p' "$dir/.nanopm" 2>/dev/null | head -n 1)"
+      case "$value" in
+        none) printf 'none' ;;
+        [0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]-*) [ "${#value}" -eq 36 ] && printf '%s' "$value" ;;
+      esac
+      return 0
+    fi
+    [ "$dir" = "/" ] && break
+    dir="$(dirname "$dir")"
+  done
+  return 0
+}
+
+# Marks this session as one that has a brain behind it: the stop hook only speaks in those.
+session_file() {
+  local session
+  session="$(field session_id | tr -cd 'A-Za-z0-9_-')"
+  [ -n "$session" ] || return 0
+  mkdir -p "$NANOPM_STATE" 2>/dev/null || return 0
+  printf '%s/%s.on' "$NANOPM_STATE" "$session"
+}

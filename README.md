@@ -6,6 +6,8 @@ Connects Claude Code, and Codex, to your NanoPM brain, and makes the two moments
 - **Before Claude stops**, after five turns in a row without a write to the brain, it is asked once whether the session produced something worth keeping: a decision, a commitment, a lesson. It records it, or stops without a word.
 - **In between**, Claude has the NanoPM tools: search, read, write, replace and confirm entries.
 
+You install it once for the machine. Each folder then says which of your products it is about.
+
 ## Install
 
 In Claude Code:
@@ -24,6 +26,22 @@ To change them later: `/plugin`, then nanopm.
 
 If you had connected Claude Code to NanoPM by hand before, remove that MCP server (`claude mcp remove nanopm`): the plugin brings its own.
 
+## One folder, one product
+
+The token is for your account. The product comes from the folder a session runs in: a file named `.nanopm` at its root, with one line.
+
+```
+product=<the id of the product>
+```
+
+You do not have to write it. The first time a session starts in a folder without one, Claude lists your products and asks which one the folder is about, or none, then writes the file. A folder inside a linked folder is linked too.
+
+- `product=none` marks a folder that is about no product. NanoPM stays silent there: no briefing, no reminder before Claude stops, no call.
+- The id belongs to your account. In a repository you share with other people, keep `.nanopm` out of version control.
+- To move a folder to another product, change the line or delete the file.
+
+A token made before version 0.2.0 is bound to one product and ignores the folder. In NanoPM, open Settings, then Agents, choose Reconnect and paste the new line.
+
 ## Codex
 
 The same hooks work in Codex. NanoPM gives you one line on its connect screen (Settings, Agents, Connect an agent, Codex). It runs `codex/install.sh` from this repository, which:
@@ -39,7 +57,7 @@ To add the hooks by hand, point `SessionStart`, `PostToolUse` (matcher `mcp__nan
 
 ## What it sends
 
-The plugin calls your NanoPM brain and nothing else. The session-start hook makes one request for the briefing, with your token. The stop hook makes no request: it counts turns in a file on your machine, in the plugin's data folder. No part of your conversation leaves Claude Code through the plugin.
+The plugin calls your NanoPM brain and nothing else. The session-start hook makes one request for the briefing, with your token and the id of the product of the folder; in a folder marked `product=none` it makes none. The stop hook makes no request: it counts turns in a file on your machine, in the plugin's data folder. No part of your conversation leaves Claude Code through the plugin.
 
 ## Options
 
@@ -54,7 +72,8 @@ The plugin calls your NanoPM brain and nothing else. The session-start hook make
 |---|---|
 | `.mcp.json` | The NanoPM MCP server, with your token |
 | `hooks/hooks.json` | Which script runs on which event |
-| `scripts/session-start.sh` | `SessionStart`: fetches the briefing and prints it for Claude |
+| `scripts/common.sh` | Shared by the hooks: the token, and the product of the folder read from `.nanopm` |
+| `scripts/session-start.sh` | `SessionStart`: fetches the briefing of the product of the folder and prints it for Claude |
 | `scripts/wrote.sh` | `PostToolUse` on NanoPM tools: a write starts the count of turns again |
 | `scripts/stop.sh` | `Stop`: asks what to record when the count reaches the limit |
 
