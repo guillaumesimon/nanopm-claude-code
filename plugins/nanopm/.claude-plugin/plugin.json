@@ -1,0 +1,23 @@
+{
+  "name": "nanopm",
+  "version": "0.1.1",
+  "description": "Connects Claude Code to your NanoPM brain: the briefing is in context when a session starts, and Claude is asked what to record before it stops.",
+  "author": { "name": "NanoPM", "url": "https://nanopm.app" },
+  "homepage": "https://nanopm.app",
+  "keywords": ["product-management", "memory", "mcp"],
+  "userConfig": {
+    "nanopm_token": {
+      "type": "string",
+      "title": "NanoPM agent token",
+      "description": "The token of the agent you connected in NanoPM (Settings, Agents, Connect an agent). It starts with nb_.",
+      "required": true,
+      "sensitive": true
+    },
+    "nanopm_url": {
+      "type": "string",
+      "title": "NanoPM address",
+      "description": "Leave the default unless you run your own NanoPM.",
+      "default": "https://nano-brain-two.vercel.app"
+    }
+  }
+}
