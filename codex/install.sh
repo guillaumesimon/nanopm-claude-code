@@ -4,7 +4,7 @@
 #
 # What it does, and nothing else:
 #   1. saves the token and the address in ~/.nanopm/config, readable by you only;
-#   2. downloads the three NanoPM hooks to ~/.nanopm/hooks;
+#   2. downloads the four NanoPM hooks to ~/.nanopm/hooks;
 #   3. adds the NanoPM MCP server to ~/.codex/config.toml, with its tools set to run without asking
 #      each time (default_tools_approval_mode = "approve"): remove that line to be asked;
 #   4. adds the hooks to ~/.codex/hooks.json.
@@ -34,12 +34,15 @@ command -v curl > /dev/null || stop "This needs curl, which was not found."
 
 # 1. The token and the address, for the hooks.
 mkdir -p "$NANOPM_HOME/hooks" "$CODEX_HOME"
+# The switch of the first message, if you set it, is kept.
+switch="$(grep -E '^NANOPM_FIRST_MESSAGE=[A-Za-z0-9]+$' "$NANOPM_HOME/config" 2>/dev/null | tail -n 1 || true)"
 umask 077
 printf 'NANOPM_TOKEN=%s\nNANOPM_URL=%s\n' "$TOKEN" "$URL" > "$NANOPM_HOME/config"
+[ -n "$switch" ] && printf '%s\n' "$switch" >> "$NANOPM_HOME/config"
 umask 022
 
 # 2. The hooks: the same scripts as the Claude Code plugin.
-for name in common session-start wrote stop; do
+for name in common session-start prompt wrote stop; do
   curl -fsSL "$SOURCE/$name.sh" -o "$NANOPM_HOME/hooks/$name.sh.new" || stop "Could not download the NanoPM hooks. Check your connection and paste the line again."
   mv "$NANOPM_HOME/hooks/$name.sh.new" "$NANOPM_HOME/hooks/$name.sh"
 done
@@ -64,6 +67,7 @@ ours="$(cat <<JSON
 {
   "hooks": {
     "SessionStart": [{ "hooks": [{ "type": "command", "command": "bash \"$NANOPM_HOME/hooks/session-start.sh\"", "timeout": 15 }] }],
+    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "bash \"$NANOPM_HOME/hooks/prompt.sh\"", "timeout": 5 }] }],
     "PostToolUse": [{ "matcher": "mcp__nanopm__.*", "hooks": [{ "type": "command", "command": "bash \"$NANOPM_HOME/hooks/wrote.sh\"", "timeout": 5 }] }],
     "Stop": [{ "hooks": [{ "type": "command", "command": "bash \"$NANOPM_HOME/hooks/stop.sh\"", "timeout": 5 }] }]
   }
@@ -101,9 +105,11 @@ say ""
 say "NanoPM is connected to Codex. Its tools run without asking you each time;"
 say "to be asked, remove the line default_tools_approval_mode from $config."
 if [ "$hooks_done" = yes ]; then
-  say "One step left: open Codex, type /hooks and approve the three NanoPM hooks."
+  say "One step left: open Codex, type /hooks and approve the four NanoPM hooks."
   say "Then start a new session in the folder of your product. The first time in a folder, Codex asks which"
   say "product it is about; after that, your briefing is in the session from the first message."
+  say "The first message of a session is sent to NanoPM to find what is recorded about it, and is kept nowhere."
+  say "To send nothing, add the line NANOPM_FIRST_MESSAGE=off to $NANOPM_HOME/config."
 else
   say "Your tools are ready, but the hooks could not be added to $hooks, which already holds others."
   say "Codex will still read and write your brain when asked. To add the hooks by hand, see:"

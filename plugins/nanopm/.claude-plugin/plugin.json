@@ -1,10 +1,17 @@
 {
   "name": "nanopm",
-  "version": "0.3.0",
-  "description": "Connects Claude Code to your NanoPM brain: the briefing of the product a folder is linked to is in context when a session starts, and Claude is asked what to record before it stops.",
-  "author": { "name": "NanoPM", "url": "https://nanopm.app" },
+  "version": "0.4.0",
+  "description": "Connects Claude Code to your NanoPM brain: a short briefing of the product a folder is linked to is in context when a session starts, what is recorded about your first message comes with it, and Claude is asked what to record before it stops.",
+  "author": {
+    "name": "NanoPM",
+    "url": "https://nanopm.app"
+  },
   "homepage": "https://nanopm.app",
-  "keywords": ["product-management", "memory", "mcp"],
+  "keywords": [
+    "product-management",
+    "memory",
+    "mcp"
+  ],
   "userConfig": {
     "nanopm_token": {
       "type": "string",
@@ -18,6 +25,12 @@
       "title": "NanoPM address",
       "description": "Leave the default unless you run your own NanoPM.",
       "default": "https://nanopm.app"
+    },
+    "nanopm_first_message": {
+      "type": "string",
+      "title": "First message",
+      "description": "On by default: the first message of a session is sent to NanoPM to find what is recorded about it, and is kept nowhere. Set it to off to send nothing.",
+      "default": "on"
     }
   }
 }

@@ -9,6 +9,15 @@ fi
 NANOPM_TOKEN="${CLAUDE_PLUGIN_OPTION_NANOPM_TOKEN:-${NANOPM_TOKEN:-}}"
 NANOPM_URL="${CLAUDE_PLUGIN_OPTION_NANOPM_URL:-${NANOPM_URL:-https://nanopm.app}}"
 NANOPM_URL="${NANOPM_URL%/}"
+# "off": the first message of a session is not sent to NanoPM (prompt.sh). Off wins wherever it is said, the
+# option of the plugin or the environment, and however it is written (off, false, no, 0).
+first_message=on
+for said in "${CLAUDE_PLUGIN_OPTION_NANOPM_FIRST_MESSAGE:-}" "${NANOPM_FIRST_MESSAGE:-}"; do
+  case "$(printf '%s' "$said" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')" in
+    off | false | no | 0) first_message=off ;;
+  esac
+done
+NANOPM_FIRST_MESSAGE="$first_message"
 # How many turns in a row without a write before Claude is asked what to record.
 NANOPM_REMIND_EVERY="${NANOPM_REMIND_EVERY:-5}"
 NANOPM_STATE="${CLAUDE_PLUGIN_DATA:-${NANOPM_STATE_DEFAULT:-${TMPDIR:-/tmp}/nanopm-plugin}}"
@@ -57,4 +66,13 @@ session_file() {
   [ -n "$session" ] || return 0
   mkdir -p "$NANOPM_STATE" 2>/dev/null || return 0
   printf '%s/%s.on' "$NANOPM_STATE" "$session"
+}
+
+# Marks that this session already asked what relates to its first message: it asks once.
+asked_file() {
+  local session
+  session="$(field session_id | tr -cd 'A-Za-z0-9_-')"
+  [ -n "$session" ] || return 0
+  mkdir -p "$NANOPM_STATE" 2>/dev/null || return 0
+  printf '%s/%s.asked' "$NANOPM_STATE" "$session"
 }
