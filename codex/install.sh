@@ -13,7 +13,7 @@
 set -euo pipefail
 
 TOKEN="${1:-}"
-URL="${2:-https://nano-brain-two.vercel.app}"
+URL="${2:-https://nanopm.app}"
 URL="${URL%/}"
 SOURCE="${NANOPM_HOOKS_SOURCE:-https://raw.githubusercontent.com/guillaumesimon/nanopm-claude-code/main/plugins/nanopm/scripts}"
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"

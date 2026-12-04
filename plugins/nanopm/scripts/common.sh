@@ -7,7 +7,7 @@ if [ -z "${CLAUDE_PLUGIN_OPTION_NANOPM_TOKEN:-}${NANOPM_TOKEN:-}" ] && [ -r "$HO
   NANOPM_STATE_DEFAULT="$HOME/.nanopm/state"
 fi
 NANOPM_TOKEN="${CLAUDE_PLUGIN_OPTION_NANOPM_TOKEN:-${NANOPM_TOKEN:-}}"
-NANOPM_URL="${CLAUDE_PLUGIN_OPTION_NANOPM_URL:-${NANOPM_URL:-https://nano-brain-two.vercel.app}}"
+NANOPM_URL="${CLAUDE_PLUGIN_OPTION_NANOPM_URL:-${NANOPM_URL:-https://nanopm.app}}"
 NANOPM_URL="${NANOPM_URL%/}"
 # How many turns in a row without a write before Claude is asked what to record.
 NANOPM_REMIND_EVERY="${NANOPM_REMIND_EVERY:-5}"
