@@ -27,6 +27,6 @@ fi
 
 echo 0 > "$file"
 cat <<'JSON'
-{"decision":"block","reason":"NanoPM check, before you stop. Since the last write to the brain, did this session produce something that is not in NanoPM yet: a decision, a commitment, a goal or a topic that opened or closed, a lesson, a release, or a fact about the person, the team or the product? If yes, record it now with write_entry, one entry per thing; read an entry before you update it. If nothing is worth keeping, stop without writing and without mentioning this check: never record for the sake of it."}
+{"decision":"block","reason":"NanoPM check, before you stop. Since the last write to the brain, did this session produce something that is not in NanoPM yet: a decision, a commitment, a goal or a topic that opened or closed, a lesson, a release, or a fact about the person, the team or the product? If yes, tell NanoPM now with remember, one thing per call; when it answers with choices, pick one with resolve. If nothing is worth keeping, stop without writing and without mentioning this check: never record for the sake of it."}
 JSON
 exit 0

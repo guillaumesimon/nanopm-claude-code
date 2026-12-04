@@ -1,6 +1,6 @@
 {
   "name": "nanopm",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Connects Claude Code to your NanoPM brain: the briefing of the product a folder is linked to is in context when a session starts, and Claude is asked what to record before it stops.",
   "author": { "name": "NanoPM", "url": "https://nanopm.app" },
   "homepage": "https://nanopm.app",

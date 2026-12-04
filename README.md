@@ -74,7 +74,7 @@ The plugin calls your NanoPM brain and nothing else. The session-start hook make
 | `hooks/hooks.json` | Which script runs on which event |
 | `scripts/common.sh` | Shared by the hooks: the token, and the product of the folder read from `.nanopm` |
 | `scripts/session-start.sh` | `SessionStart`: fetches the briefing of the product of the folder and prints it for Claude |
-| `scripts/wrote.sh` | `PostToolUse` on NanoPM tools: a write starts the count of turns again |
+| `scripts/wrote.sh` | `PostToolUse` on NanoPM tools: telling NanoPM something (`remember`, `resolve`, `confirm_entries`) starts the count of turns again |
 | `scripts/stop.sh` | `Stop`: asks what to record when the count reaches the limit |
 
 The hooks need `bash` and `curl`.
